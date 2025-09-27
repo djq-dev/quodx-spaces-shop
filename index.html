@@ -1,0 +1,1466 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QuodX Spaces - Own the Creative Flow</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: linear-gradient(145deg, #0a0a0a 0%, #1a1a1a 50%, #0f0f0f 100%);
+            color: #e8e8e8;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Ensure only active page shows */
+        .page {
+            display: none !important;
+            min-height: 100vh;
+            padding: 40px 0;
+        }
+
+        .page.active {
+            display: block !important;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .logo {
+            font-size: 2.8rem;
+            font-weight: 700;
+            background: linear-gradient(45deg, #00ff88, #00d4ff, #ff6b00);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 10px;
+            letter-spacing: -1px;
+        }
+
+        .tagline {
+            font-size: 1.2rem;
+            opacity: 0.8;
+            margin-bottom: 20px;
+        }
+
+        /* Page 1: Ritualization */
+        .ritual-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+
+        .sense-card:first-child {
+            grid-column: 1 / -1;
+            max-width: 600px;
+            margin: 0 auto 40px auto;
+            background: linear-gradient(145deg, #2a2a2a, #3a3a3a);
+            border: 2px solid #00d4ff;
+            box-shadow: 0 12px 48px rgba(0, 212, 255, 0.15);
+        }
+
+        .sense-card:first-child::before {
+            height: 4px;
+            background: linear-gradient(90deg, #00d4ff, #0099cc);
+        }
+
+        .sense-card {
+            background: linear-gradient(145deg, #1a1a1a, #2a2a2a);
+            border: 1px solid #333333;
+            border-radius: 12px;
+            padding: 25px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .sense-card:hover {
+            transform: translateY(-3px);
+            border-color: #00ff88;
+            box-shadow: 0 12px 48px rgba(0, 255, 136, 0.1);
+        }
+
+        .sense-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, #00ff88, #00d4ff, #ff6b00);
+            border-radius: 12px 12px 0 0;
+        }
+
+        .sense-icon {
+            font-size: 3rem;
+            margin-bottom: 15px;
+            display: block;
+        }
+
+        .sense-title {
+            font-size: 0.95rem;
+            font-weight: 600;
+            margin-bottom: 15px;
+            color: #00ff88;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .sense-input {
+            width: 100%;
+            min-height: 100px;
+            background: #0f0f0f;
+            border: 2px solid #333333;
+            border-radius: 8px;
+            padding: 15px;
+            color: #e8e8e8;
+            font-size: 0.95rem;
+            resize: vertical;
+            font-family: 'SF Mono', Monaco, 'Cascadia Code', monospace;
+            line-height: 1.5;
+            transition: all 0.2s ease;
+        }
+
+        .sense-input:focus {
+            outline: none;
+            border-color: #00ff88;
+            box-shadow: 0 0 0 3px rgba(0, 255, 136, 0.1);
+            background: #141414;
+        }
+
+        /* Page 2: Animation & Creation */
+        .creation-layout {
+            display: grid;
+            grid-template-columns: 1fr 350px;
+            gap: 30px;
+            height: 80vh;
+        }
+
+        .visualization-area {
+            background: linear-gradient(145deg, #0f0f0f, #1a1a1a);
+            border: 2px solid #333333;
+            border-radius: 12px;
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: inset 0 4px 12px rgba(0, 0, 0, 0.5);
+        }
+
+        .haiku-container {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            text-align: center;
+            z-index: 10;
+        }
+
+        .haiku-line {
+            font-size: 1.8rem;
+            font-weight: 300;
+            margin: 10px 0;
+            opacity: 0;
+            animation: fadeInFloat 3s ease-in-out infinite;
+            color: #ffffff;
+        }
+
+        .haiku-line:nth-child(2) {
+            animation-delay: 1s;
+        }
+
+        .haiku-line:nth-child(3) {
+            animation-delay: 2s;
+        }
+
+        .floating-orb {
+            position: absolute;
+            border-radius: 50%;
+            opacity: 0.4;
+            animation: float 12s ease-in-out infinite;
+            filter: blur(2px);
+        }
+
+        .orb1 { width: 80px; height: 80px; background: radial-gradient(circle, #00ff88, rgba(0, 255, 136, 0.2), transparent); top: 15%; left: 10%; }
+        .orb2 { width: 120px; height: 120px; background: radial-gradient(circle, #00d4ff, rgba(0, 212, 255, 0.15), transparent); top: 55%; right: 15%; animation-delay: -3s; }
+        .orb3 { width: 60px; height: 60px; background: radial-gradient(circle, #ff6b00, rgba(255, 107, 0, 0.3), transparent); bottom: 25%; left: 25%; animation-delay: -6s; }
+        .orb4 { width: 100px; height: 100px; background: radial-gradient(circle, #00ffdd, rgba(0, 255, 221, 0.2), transparent); top: 30%; right: 40%; animation-delay: -9s; }
+        .orb5 { width: 70px; height: 70px; background: radial-gradient(circle, #88ff00, rgba(136, 255, 0, 0.25), transparent); bottom: 45%; right: 25%; animation-delay: -12s; }
+        .orb6 { width: 90px; height: 90px; background: radial-gradient(circle, #ff0088, rgba(255, 0, 136, 0.2), transparent); top: 70%; left: 45%; animation-delay: -15s; }
+
+        .waveform-display {
+            position: absolute;
+            bottom: 20px;
+            left: 20px;
+            right: 20px;
+            height: 60px;
+            background: rgba(0, 0, 0, 0.5);
+            border-radius: 6px;
+            border: 1px solid #333333;
+            display: flex;
+            align-items: center;
+            padding: 0 15px;
+            z-index: 20;
+        }
+
+        .waveform-bars {
+            display: flex;
+            align-items: center;
+            gap: 2px;
+            width: 100%;
+            height: 40px;
+        }
+
+        .waveform-bar {
+            flex: 1;
+            background: linear-gradient(to top, #00ff88, #00d4ff);
+            border-radius: 1px;
+            animation: waveformPulse 0.5s ease-in-out infinite alternate;
+        }
+
+        .waveform-bar:nth-child(even) {
+            animation-delay: 0.1s;
+        }
+
+        .waveform-bar:nth-child(3n) {
+            animation-delay: 0.2s;
+        }
+
+        .controls-panel {
+            background: linear-gradient(145deg, #1a1a1a, #2a2a2a);
+            border: 2px solid #333333;
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+        }
+
+        .control-title {
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 15px;
+            color: #00d4ff;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            border-bottom: 1px solid #333333;
+            padding-bottom: 8px;
+        }
+
+        .instrument-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .instrument-btn {
+            background: linear-gradient(145deg, #2a2a2a, #1a1a1a);
+            border: 1px solid #404040;
+            border-radius: 6px;
+            padding: 12px 8px;
+            color: #cccccc;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            font-size: 0.8rem;
+            font-weight: 500;
+            text-align: center;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .instrument-btn:hover {
+            border-color: #00d4ff;
+            color: #00d4ff;
+            transform: translateY(-1px);
+        }
+        
+        .instrument-btn.active {
+            background: linear-gradient(145deg, #00ff88, #00d4aa);
+            border-color: #00ff88;
+            color: #000000;
+            font-weight: 600;
+            box-shadow: 0 4px 12px rgba(0, 255, 136, 0.3);
+        }
+
+        .slider-control {
+            margin-bottom: 15px;
+        }
+
+        .slider-label {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.8rem;
+            margin-bottom: 8px;
+            color: #cccccc;
+            font-family: 'SF Mono', monospace;
+        }
+
+        .slider {
+            width: 100%;
+            height: 4px;
+            background: #333333;
+            border-radius: 2px;
+            outline: none;
+            -webkit-appearance: none;
+        }
+
+        .slider::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            width: 16px;
+            height: 16px;
+            background: linear-gradient(145deg, #00ff88, #00d4aa);
+            border-radius: 50%;
+            cursor: pointer;
+            box-shadow: 0 2px 8px rgba(0, 255, 136, 0.3);
+        }
+
+        /* Page 3 */
+        .export-layout {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+        }
+
+        .pack-preview {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 20px;
+            padding: 30px;
+            backdrop-filter: blur(10px);
+        }
+
+        .pack-title {
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-bottom: 20px;
+            color: #4ecdc4;
+        }
+
+        .pack-contents {
+            list-style: none;
+        }
+
+        .pack-item {
+            display: flex;
+            align-items: center;
+            padding: 12px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .pack-item:last-child {
+            border-bottom: none;
+        }
+
+        .pack-item-icon {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(145deg, #2a2a2a, #1a1a1a);
+            border: 1px solid #00ff88;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 15px;
+            font-size: 1.2rem;
+            color: #00ff88;
+        }
+
+        .daw-visualization {
+            background: rgba(0, 0, 0, 0.6);
+            border-radius: 20px;
+            padding: 30px;
+        }
+
+        .daw-interface {
+            background: #2a2a3a;
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 20px;
+        }
+
+        .daw-tracks {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .daw-track {
+            background: #3a3a4a;
+            border-radius: 6px;
+            padding: 10px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .track-color {
+            width: 4px;
+            height: 30px;
+            border-radius: 2px;
+        }
+
+        .track-drums { background: #ff6b6b; }
+        .track-bass { background: #4ecdc4; }
+        .track-chords { background: #45b7d1; }
+        .track-lead { background: #ffd93d; }
+
+        .nav-button {
+            background: linear-gradient(145deg, #333333, #404040);
+            border: 1px solid #555555;
+            border-radius: 8px;
+            padding: 12px 24px;
+            color: #e8e8e8;
+            font-size: 0.9rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            margin: 8px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .nav-button:hover {
+            background: linear-gradient(145deg, #00d4ff, #0099cc);
+            border-color: #00d4ff;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 24px rgba(0, 212, 255, 0.2);
+            color: #000000;
+        }
+
+        .export-button {
+            background: linear-gradient(145deg, #00ff88, #00d4aa);
+            border: none;
+            border-radius: 8px;
+            padding: 15px 30px;
+            color: #000000;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            box-shadow: 0 4px 16px rgba(0, 255, 136, 0.3);
+            margin: 5px;
+        }
+
+        .export-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 32px rgba(0, 255, 136, 0.4);
+        }
+
+        .nav-controls {
+            text-align: center;
+            margin-top: 40px;
+        }
+
+        /* Top Navigation */
+        .top-nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background: rgba(10, 10, 10, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid #333;
+            padding: 15px 0;
+            z-index: 100;
+        }
+
+        .top-nav-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 20px;
+        }
+
+        .nav-logo {
+            font-size: 1.2rem;
+            font-weight: 600;
+            background: linear-gradient(45deg, #00ff88, #00d4ff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            cursor: pointer;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+        }
+
+        .nav-link {
+            color: #ccc;
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: color 0.2s ease;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .nav-link:hover {
+            color: #00ff88;
+        }
+
+        .nav-link.active {
+            color: #00ff88;
+        }
+
+        /* Add top padding to body to account for fixed nav */
+        body {
+            padding-top: 70px;
+        }
+
+        /* Modal */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            z-index: 1000;
+        }
+
+        .modal-content {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 90%;
+            max-width: 1000px;
+            height: 80%;
+            background: linear-gradient(145deg, #1a1a1a, #2a2a2a);
+            border: 2px solid #333333;
+            border-radius: 12px;
+            overflow: hidden;
+        }
+
+        .modal-header {
+            background: linear-gradient(90deg, #00ff88, #00d4ff);
+            color: #000000;
+            padding: 15px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .modal-close {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            color: #000000;
+            cursor: pointer;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) translateX(0px) rotate(0deg); }
+            25% { transform: translateY(-30px) translateX(20px) rotate(90deg); }
+            50% { transform: translateY(-10px) translateX(-15px) rotate(180deg); }
+            75% { transform: translateY(-40px) translateX(10px) rotate(270deg); }
+        }
+
+        @keyframes fadeInFloat {
+            0%, 100% { opacity: 0; transform: translateY(20px); }
+            50% { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes waveformPulse {
+            0% { height: 10%; }
+            100% { height: 90%; }
+        }
+
+        /* Mobile-only fixes - can be easily removed */
+        @media (max-width: 768px) {
+            .creation-layout {
+                grid-template-columns: 1fr;
+                height: auto;
+                gap: 20px;
+            }
+            
+            .visualization-area {
+                height: 50vh;
+                min-height: 300px;
+            }
+            
+            .controls-panel {
+                order: 2;
+            }
+            
+            .floating-orb {
+                transform: scale(0.7);
+            }
+            
+            .haiku-line {
+                font-size: 1.2rem;
+            }
+            
+            .waveform-display {
+                height: 40px;
+                left: 10px;
+                right: 10px;
+            }
+            
+            .ritual-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .export-layout {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Top Navigation -->
+    <nav class="top-nav">
+        <div class="top-nav-content">
+            <div class="nav-logo" onclick="goToLanding()">QuodX</div>
+            <div class="nav-links">
+                <a class="nav-link" onclick="goToLanding()">Home</a>
+                <a class="nav-link" onclick="goToCreatorPath()">Create</a>
+                <a class="nav-link" onclick="showMarketplacePage()">Marketplace</a>
+            </div>
+        </div>
+    </nav>
+    <!-- Landing Page -->
+    <div class="page active" id="landing">
+        <div class="container">
+            <div class="header">
+                <div class="logo">QuodX Spaces</div>
+                <div class="tagline">Own the Creative Flow, Not Just the Song</div>
+                <p style="opacity: 0.7;">Transform your creative process into monetizable signature packs</p>
+            </div>
+            
+            <div style="max-width: 600px; margin: 0 auto; text-align: center; margin-bottom: 40px;">
+                <p style="font-size: 1.1rem; line-height: 1.6; opacity: 0.9; margin-bottom: 30px;">
+                    QuodX Spaces lets you capture your unique creative ritual and turn it into signature music packs. 
+                    Share your process, not just your music, and build a new revenue stream from your creativity.
+                </p>
+            </div>
+            
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 40px; max-width: 800px; margin: 0 auto;">
+                <div class="sense-card" style="text-align: center; padding: 40px; cursor: pointer; height: fit-content; min-height: 280px; display: flex; flex-direction: column; justify-content: space-between;" onclick="goToCreatorPath()">
+                    <div>
+                        <div style="font-size: 4rem; margin-bottom: 20px;">🎛️</div>
+                        <div style="font-size: 1.5rem; font-weight: 600; margin-bottom: 15px; color: #00ff88;">Start Creating</div>
+                        <div style="opacity: 0.8; line-height: 1.6;">Turn your creative ritual into signature packs. Monetize your unique process and workflow.</div>
+                    </div>
+                </div>
+                
+                <div class="sense-card" style="text-align: center; padding: 40px; cursor: pointer; height: fit-content; min-height: 280px; display: flex; flex-direction: column; justify-content: space-between;" onclick="showMarketplacePage()">
+                    <div>
+                        <div style="font-size: 4rem; margin-bottom: 20px;">🛒</div>
+                        <div style="font-size: 1.5rem; font-weight: 600; margin-bottom: 15px; color: #00d4ff;">Explore Marketplace</div>
+                        <div style="opacity: 0.8; line-height: 1.6;">Discover signature packs from top producers. Learn their creative processes and techniques.</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Subscription Page -->
+    <div class="page" id="subscription">
+        <div class="container">
+            <div class="header">
+                <div class="logo">QuodX Spaces</div>
+                <div class="tagline">Choose Your Creative Plan</div>
+                <p style="opacity: 0.7;">Select the plan that fits your creative workflow</p>
+            </div>
+            
+            <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px; max-width: 900px; margin: 0 auto;">
+                <div class="sense-card" style="text-align: center; padding: 30px; height: fit-content;">
+                    <div style="font-size: 1.5rem; font-weight: 600; margin-bottom: 10px;">Free</div>
+                    <div style="font-size: 2rem; font-weight: 300; margin-bottom: 20px; color: #00ff88;">$0<span style="font-size: 1rem;">/mo</span></div>
+                    <div style="text-align: left; margin-bottom: 25px; line-height: 1.8; opacity: 0.9; min-height: 120px;">
+                        • 3 packs/month<br>
+                        • Watermarked exports<br>
+                        • Load into DAW for testing<br>
+                        • Community access
+                    </div>
+                    <button class="nav-button" onclick="selectPlan('free')" style="width: 100%;">Get Started</button>
+                </div>
+                
+                <div class="sense-card" style="text-align: center; padding: 30px; border-color: #00ff88; position: relative; height: fit-content;">
+                    <div style="position: absolute; top: -10px; left: 50%; transform: translateX(-50%); background: #00ff88; color: black; padding: 5px 15px; font-size: 0.8rem; font-weight: 600; border-radius: 4px;">POPULAR</div>
+                    <div style="font-size: 1.5rem; font-weight: 600; margin-bottom: 10px;">Pro</div>
+                    <div style="font-size: 2rem; font-weight: 300; margin-bottom: 20px; color: #00ff88;">$19<span style="font-size: 1rem;">/mo</span></div>
+                    <div style="text-align: left; margin-bottom: 25px; line-height: 1.8; opacity: 0.9; min-height: 120px;">
+                        • Unlimited packs<br>
+                        • Clean, royalty-free exports<br>
+                        • DAW plugin sync<br>
+                        • Can publish & monetize
+                    </div>
+                    <button class="export-button" onclick="selectPlan('pro')" style="width: 100%;">Start Pro</button>
+                </div>
+                
+                <div class="sense-card" style="text-align: center; padding: 30px; height: fit-content;">
+                    <div style="font-size: 1.5rem; font-weight: 600; margin-bottom: 10px;">Studio</div>
+                    <div style="font-size: 2rem; font-weight: 300; margin-bottom: 20px; color: #00d4ff;">$79<span style="font-size: 1rem;">/mo</span></div>
+                    <div style="text-align: left; margin-bottom: 25px; line-height: 1.8; opacity: 0.9; min-height: 120px;">
+                        • Team usage<br>
+                        • Advanced macros<br>
+                        • Analytics tools<br>
+                        • Priority support
+                    </div>
+                    <button class="nav-button" onclick="selectPlan('studio')" style="width: 100%; background: linear-gradient(145deg, #00d4ff, #0099cc);">Go Studio</button>
+                </div>
+            </div>
+            
+            <div class="nav-controls">
+                <button class="nav-button" onclick="goToLanding()">← Back to Home</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Marketplace Page -->
+    <div class="page" id="marketplace">
+        <div class="container">
+            <div class="header">
+                <div class="logo">QuodX Spaces</div>
+                <div class="tagline">Signature Pack Marketplace</div>
+                <p style="opacity: 0.7;">Discover signature packs from top producers. Learn their creative process.</p>
+            </div>
+            
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px;">
+                <div class="sense-card" style="padding: 25px; cursor: pointer;" onclick="openPackPreview('DJ Suede')">
+                    <div style="display: flex; align-items: center; gap: 15px; margin-bottom: 15px;">
+                        <div style="width: 60px; height: 60px; background: linear-gradient(145deg, #8B4513, #CD853F); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.5rem; color: white; font-weight: bold;">DS</div>
+                        <div>
+                            <div style="font-size: 1.2rem; font-weight: 600; color: #00ff88;">DJ Suede</div>
+                            <div style="opacity: 0.7; font-size: 0.9rem;">Neo Soul Flow Pack</div>
+                        </div>
+                    </div>
+                    <div style="margin-bottom: 15px; opacity: 0.8; line-height: 1.5;">
+                        "My ritual for creating soulful, jazz-influenced beats. Includes my signature chord progressions and groove patterns."
+                    </div>
+                    <div style="display: flex; justify-content: space-between; align-items: center;">
+                        <div style="font-size: 1.1rem; font-weight: 600; color: #00ff88;">$24.99</div>
+                        <div style="font-size: 0.8rem; opacity: 0.6;">⭐ 4.9 • 847 downloads</div>
+                    </div>
+                </div>
+                
+                <div class="sense-card" style="padding: 25px; cursor: pointer;" onclick="openPackPreview('Blackmass')">
+                    <div style="display: flex; align-items: center; gap: 15px; margin-bottom: 15px;">
+                        <div style="width: 60px; height: 60px; background: linear-gradient(145deg, #2F4F4F, #000000); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.5rem; color: #fff; font-weight: bold;">BM</div>
+                        <div>
+                            <div style="font-size: 1.2rem; font-weight: 600; color: #00ff88;">Blackmass</div>
+                            <div style="opacity: 0.7; font-size: 0.9rem;">Dark Trap Flow Pack</div>
+                        </div>
+                    </div>
+                    <div style="margin-bottom: 15px; opacity: 0.8; line-height: 1.5;">
+                        "My approach to creating dark, atmospheric trap beats. Heavy 808s, haunting melodies, signature sound design."
+                    </div>
+                    <div style="display: flex; justify-content: space-between; align-items: center;">
+                        <div style="font-size: 1.1rem; font-weight: 600; color: #00ff88;">$29.99</div>
+                        <div style="font-size: 0.8rem; opacity: 0.6;">⭐ 4.8 • 1.2k downloads</div>
+                    </div>
+                </div>
+                
+                <div class="sense-card" style="padding: 25px; cursor: pointer;" onclick="openPackPreview('Metro Boomin')">
+                    <div style="display: flex; align-items: center; gap: 15px; margin-bottom: 15px;">
+                        <div style="width: 60px; height: 60px; background: linear-gradient(145deg, #FFD700, #FFA500); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.5rem; color: #000; font-weight: bold;">MB</div>
+                        <div>
+                            <div style="font-size: 1.2rem; font-weight: 600; color: #00ff88;">Metro Boomin</div>
+                            <div style="opacity: 0.7; font-size: 0.9rem;">Atlanta Trap Flow Pack</div>
+                        </div>
+                    </div>
+                    <div style="margin-bottom: 15px; opacity: 0.8; line-height: 1.5;">
+                        "The Metro flow. My drum patterns, signature tags, and the process behind chart-topping trap beats."
+                    </div>
+                    <div style="display: flex; justify-content: space-between; align-items: center;">
+                        <div style="font-size: 1.1rem; font-weight: 600; color: #00ff88;">$49.99</div>
+                        <div style="font-size: 0.8rem; opacity: 0.6;">⭐ 5.0 • 3.4k downloads</div>
+                    </div>
+                </div>
+                
+                <div class="sense-card" style="padding: 25px; cursor: pointer;" onclick="openPackPreview('Ryan Leslie')">
+                    <div style="display: flex; align-items: center; gap: 15px; margin-bottom: 15px;">
+                        <div style="width: 60px; height: 60px; background: linear-gradient(145deg, #4B0082, #8A2BE2); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.5rem; color: #fff; font-weight: bold;">RL</div>
+                        <div>
+                            <div style="font-size: 1.2rem; font-weight: 600; color: #00ff88;">Ryan Leslie</div>
+                            <div style="opacity: 0.7; font-size: 0.9rem;">R&B Luxury Flow Pack</div>
+                        </div>
+                    </div>
+                    <div style="margin-bottom: 15px; opacity: 0.8; line-height: 1.5;">
+                        "My complete R&B production process. From concept to arrangement, the Ryan Leslie approach to timeless music."
+                    </div>
+                    <div style="display: flex; justify-content: space-between; align-items: center;">
+                        <div style="font-size: 1.1rem; font-weight: 600; color: #00ff88;">$99.99</div>
+                        <div style="font-size: 0.8rem; opacity: 0.6;">⭐ 5.0 • 2.1k downloads</div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="nav-controls">
+                <button class="export-button" onclick="goToCreatorPath()">Start Creating Your Own Pack</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Page 1: Ritualization -->
+    <div class="page active" id="page1">
+        <div class="container">
+            <div class="header">
+                <div class="logo">QuodX Spaces</div>
+                <div class="tagline">Human Loop - Transform Your Creative Ritual Into Music</div>
+                <p style="opacity: 0.7;">Tell us about your creative space and sensory experience</p>
+            </div>
+            
+            <div class="ritual-grid">
+                <div class="sense-card">
+                    <div class="sense-title">Flow Vision</div>
+                    <input class="sense-input" id="style" style="min-height: 50px; resize: none;" placeholder="e.g., Sacred, Neo Soul, Midnight, Punk, Dreamy..." />
+                </div>
+                
+                <div class="sense-card">
+                    <div class="sense-icon">◉</div>
+                    <div class="sense-title">What do you see?</div>
+                    <textarea class="sense-input" id="sight" placeholder="Describe the visual elements around you..."></textarea>
+                </div>
+                
+                <div class="sense-card">
+                    <div class="sense-icon">◈</div>
+                    <div class="sense-title">What do you hear?</div>
+                    <textarea class="sense-input" id="sound" placeholder="Background sounds, ambient noise..."></textarea>
+                </div>
+                
+                <div class="sense-card">
+                    <div class="sense-icon">≋</div>
+                    <div class="sense-title">What do you smell?</div>
+                    <textarea class="sense-input" id="smell" placeholder="Scents in the air..."></textarea>
+                </div>
+                
+                <div class="sense-card">
+                    <div class="sense-icon">△</div>
+                    <div class="sense-title">What do you taste?</div>
+                    <textarea class="sense-input" id="taste" placeholder="Flavors lingering..."></textarea>
+                </div>
+                
+                <div class="sense-card">
+                    <div class="sense-icon">◻</div>
+                    <div class="sense-title">What do you touch?</div>
+                    <textarea class="sense-input" id="touch" placeholder="Textures, temperatures..."></textarea>
+                </div>
+                
+                <div class="sense-card">
+                    <div class="sense-icon">✦</div>
+                    <div class="sense-title">What do you feel?</div>
+                    <textarea class="sense-input" id="emotion" placeholder="Your emotional state..."></textarea>
+                </div>
+            </div>
+            
+            <div class="nav-controls">
+                <button class="nav-button" onclick="showPage(2)">Create My SoundLoop</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Page 2: Animation & Creation -->
+    <div class="page" id="page2">
+        <div class="container">
+            <div class="header">
+                <div class="logo">QuodX Spaces</div>
+                <div class="tagline">SoundLoop - Your Ritual Becomes Music</div>
+            </div>
+            
+            <div class="creation-layout">
+                <div class="visualization-area">
+                    <div class="floating-orb orb1"></div>
+                    <div class="floating-orb orb2"></div>
+                    <div class="floating-orb orb3"></div>
+                    <div class="floating-orb orb4"></div>
+                    <div class="floating-orb orb5"></div>
+                    <div class="floating-orb orb6"></div>
+                    
+                    <div class="haiku-container">
+                        <div class="haiku-line"><strong>Ambient</strong> light flows</div>
+                        <div class="haiku-line">Through <em>creative</em> sacred space</div>
+                        <div class="haiku-line"><strong>Sound</strong> emerges <em>pure</em></div>
+                    </div>
+                    
+                    <div class="waveform-display">
+                        <div class="waveform-bars">
+                            <div class="waveform-bar"></div>
+                            <div class="waveform-bar"></div>
+                            <div class="waveform-bar"></div>
+                            <div class="waveform-bar"></div>
+                            <div class="waveform-bar"></div>
+                            <div class="waveform-bar"></div>
+                            <div class="waveform-bar"></div>
+                            <div class="waveform-bar"></div>
+                            <div class="waveform-bar"></div>
+                            <div class="waveform-bar"></div>
+                            <div class="waveform-bar"></div>
+                            <div class="waveform-bar"></div>
+                            <div class="waveform-bar"></div>
+                            <div class="waveform-bar"></div>
+                            <div class="waveform-bar"></div>
+                            <div class="waveform-bar"></div>
+                            <div class="waveform-bar"></div>
+                            <div class="waveform-bar"></div>
+                            <div class="waveform-bar"></div>
+                            <div class="waveform-bar"></div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="controls-panel">
+                    <div class="control-title">Add Instruments</div>
+                    <div class="instrument-grid">
+                        <button class="instrument-btn active">🥁 DRUMS</button>
+                        <button class="instrument-btn active">🎸 BASS</button>
+                        <button class="instrument-btn active">🎹 KEYS</button>
+                        <button class="instrument-btn">🎛️ SYNTH</button>
+                        <button class="instrument-btn">🌊 PADS</button>
+                        <button class="instrument-btn">🎵 LEAD</button>
+                        <button class="instrument-btn">🎸 GUITAR</button>
+                        <button class="instrument-btn">🎻 STRINGS</button>
+                    </div>
+                    
+                    <div class="control-title">Sound Parameters</div>
+                    
+                    <div class="slider-control">
+                        <div class="slider-label">
+                            <span>BPM</span>
+                            <span>120</span>
+                        </div>
+                        <input type="range" class="slider" min="60" max="180" value="120">
+                    </div>
+                    
+                    <div class="slider-control">
+                        <div class="slider-label">
+                            <span>Texture</span>
+                            <span>Smooth</span>
+                        </div>
+                        <input type="range" class="slider" min="0" max="100" value="50">
+                    </div>
+                    
+                    <div style="text-align: center; margin-top: 20px;">
+                        <button id="playBtn" onclick="toggleAudio()" class="export-button">PLAY AUDIO</button>
+                        <br>
+                        <button class="export-button" onclick="showPage(3)">Generate Pack</button>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="nav-controls">
+                <button class="nav-button" onclick="showPage(1)">← Back</button>
+                <button class="nav-button" onclick="showPage(3)">Create Pack →</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Page 3: Export -->
+    <div class="page" id="page3">
+        <div class="container">
+            <div class="header">
+                <div class="logo">QuodX Spaces</div>
+                <div class="tagline">Your Signature Pack is Ready</div>
+            </div>
+            
+            <div class="export-layout">
+                <div class="pack-preview">
+                    <div class="pack-title">🎵 Ambient Sacred Flow Pack</div>
+                    <ul class="pack-contents">
+                        <li class="pack-item">
+                            <div class="pack-item-icon">⬟</div>
+                            <div>
+                                <div><strong>Core Stems</strong></div>
+                                <div style="font-size: 0.9rem; opacity: 0.7;">Drums, Bass, Chords</div>
+                            </div>
+                        </li>
+                        <li class="pack-item">
+                            <div class="pack-item-icon">⬢</div>
+                            <div>
+                                <div><strong>Presets</strong></div>
+                                <div style="font-size: 0.9rem; opacity: 0.7;">Synth patches, Effects</div>
+                            </div>
+                        </li>
+                        <li class="pack-item">
+                            <div class="pack-item-icon">⬡</div>
+                            <div>
+                                <div><strong>Instructions</strong></div>
+                                <div style="font-size: 0.9rem; opacity: 0.7;">Ritual guide</div>
+                            </div>
+                        </li>
+                        <li class="pack-item">
+                            <div class="pack-item-icon">⬠</div>
+                            <div>
+                                <div><strong>Remix Rules / Metadata</strong></div>
+                                <div style="font-size: 0.9rem; opacity: 0.7;">Attribution, constraints, lineage</div>
+                            </div>
+                        </li>
+                    </ul>
+                    
+                    <div style="text-align: center; margin-top: 30px;">
+                        <button class="export-button" onclick="exportPack()">📦 Export Pack</button>
+                        <br>
+                        <button class="export-button" onclick="openModal()" style="background: linear-gradient(145deg, #00d4ff, #0099cc);">🎮 Open in Player</button>
+                    </div>
+                </div>
+                
+                <div class="daw-visualization">
+                    <div class="pack-title">Export to DAW</div>
+                    
+                    <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 15px; margin-bottom: 20px;">
+                        <button class="export-button" onclick="showDAWModal('Pro Tools')" style="font-size: 0.8rem; padding: 12px;">PRO TOOLS</button>
+                        <button class="export-button" onclick="showDAWModal('Ableton Live')" style="font-size: 0.8rem; padding: 12px;">ABLETON LIVE</button>
+                        <button class="export-button" onclick="showDAWModal('Logic Pro')" style="font-size: 0.8rem; padding: 12px;">LOGIC PRO</button>
+                        <button class="export-button" onclick="showDAWModal('FL Studio')" style="font-size: 0.8rem; padding: 12px;">FL STUDIO</button>
+                        <button class="export-button" onclick="showDAWModal('GarageBand')" style="font-size: 0.8rem; padding: 12px;">GARAGEBAND</button>
+                        <button class="export-button" onclick="showDAWModal('VST Plugins')" style="font-size: 0.8rem; padding: 12px; background: linear-gradient(145deg, #ff6b00, #ff8800);">VST PLUGINS</button>
+                    </div>
+                    
+                    <div class="daw-interface">
+                        <div style="text-align: center; margin-bottom: 15px; color: white; font-size: 0.9rem;">Preview: Logic Pro Session</div>
+                        <div class="daw-tracks">
+                            <div class="daw-track">
+                                <div class="track-color track-drums"></div>
+                                <span style="flex: 1; color: white;">Sacred Flow - Drums</span>
+                                <span style="color: #888; font-size: 0.7rem;">WAV + MIDI</span>
+                            </div>
+                            <div class="daw-track">
+                                <div class="track-color track-bass"></div>
+                                <span style="flex: 1; color: white;">Sacred Flow - Bass</span>
+                                <span style="color: #888; font-size: 0.7rem;">WAV + MIDI</span>
+                            </div>
+                            <div class="daw-track">
+                                <div class="track-color track-chords"></div>
+                                <span style="flex: 1; color: white;">Sacred Flow - Chords</span>
+                                <span style="color: #888; font-size: 0.7rem;">WAV + MIDI</span>
+                            </div>
+                        </div>
+                        
+                        <div style="margin-top: 15px; padding: 10px; background: rgba(0, 255, 136, 0.1); border-radius: 6px; color: #00ff88; font-size: 0.8rem;">
+                            ✓ Stems auto-synced to 120 BPM<br>
+                            ✓ MIDI patterns loaded<br>
+                            ✓ Presets applied to tracks<br>
+                            ✓ Attribution metadata embedded
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="nav-controls">
+                <button class="nav-button" onclick="showPage(2)">← Back</button>
+                <button class="nav-button" onclick="showPage(1)">New Pack</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- QuodX Player Modal -->
+    <div class="modal-overlay" id="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <div>QuodX Player - ambient-sacred-flow.quodx</div>
+                <button class="modal-close" onclick="closeModal()">×</button>
+            </div>
+            <div style="padding: 20px; color: white;">
+                <h3>🎮 QuodX Player Interface</h3>
+                <p>This is where users can:</p>
+                <ul style="margin: 20px 0; padding-left: 20px;">
+                    <li>Preview stems without owning a DAW</li>
+                    <li>Remix within creative constraints</li>
+                    <li>Export to Ableton, Logic, n8n, TouchDesigner</li>
+                    <li>Fork and share with attribution</li>
+                </ul>
+                <div style="background: #2a2a2a; padding: 15px; border-radius: 8px; margin: 20px 0;">
+                    <strong>🎯 Key Runtime Benefits:</strong><br>
+                    • No DAW required for creativity<br>
+                    • Built-in remix rules and guidance<br>
+                    • One-click professional exports<br>
+                    • Automatic attribution preservation
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- DAW Screenshot Modal -->
+    <div class="modal-overlay" id="dawModal">
+        <div class="modal-content" style="width: 95%; max-width: 1200px; height: 85%;">
+            <div class="modal-header">
+                <div id="dawModalTitle">Exporting to Ableton Live</div>
+                <button class="modal-close" onclick="closeDAWModal()">×</button>
+            </div>
+            
+            <div style="padding: 20px; height: calc(100% - 60px); overflow-y: auto;">
+                <div id="dawScreenshot" style="width: 100%; height: 100%; background: #2a2a2a; border-radius: 8px; display: flex; align-items: center; justify-content: center; position: relative;">
+                    <div style="width: 95%; height: 90%; background: #1a1a1a; border-radius: 6px; position: relative;">
+                        <div style="background: #333; padding: 8px 15px; border-radius: 6px 6px 0 0; display: flex; align-items: center; gap: 10px;">
+                            <div style="color: #00ff88; font-weight: 600; font-size: 0.9rem;">● REC</div>
+                            <div style="color: white; font-size: 0.85rem;">Sacred Flow Project - Ableton Live</div>
+                            <div style="margin-left: auto; color: #888; font-size: 0.8rem;">120 BPM • 4/4</div>
+                        </div>
+                        
+                        <div style="position: absolute; top: 60px; left: 20px; width: 300px; height: 200px; background: linear-gradient(145deg, #2a2a2a, #1a1a1a); border: 2px solid #00ff88; border-radius: 8px;">
+                            <div style="background: linear-gradient(90deg, #00ff88, #00d4ff); color: black; padding: 6px 12px; font-size: 0.8rem; font-weight: 600;">QuodX Pack Loader</div>
+                            <div style="padding: 15px; color: white;">
+                                <div style="font-size: 0.9rem; margin-bottom: 10px;">✓ Sacred Flow Pack Loaded</div>
+                                <div style="font-size: 0.75rem; color: #ccc; margin-bottom: 8px;">• Drums stem imported</div>
+                                <div style="font-size: 0.75rem; color: #ccc; margin-bottom: 8px;">• Bass MIDI + audio loaded</div>
+                                <div style="font-size: 0.75rem; color: #ccc; margin-bottom: 8px;">• Chords preset applied</div>
+                                <div style="background: #00ff88; color: black; padding: 4px 8px; font-size: 0.7rem; text-align: center; margin-top: 15px;">REMIX READY</div>
+                            </div>
+                        </div>
+                        
+                        <div style="position: absolute; bottom: 20px; left: 20px; right: 20px;">
+                            <div style="display: flex; flex-direction: column; gap: 8px;">
+                                <div style="background: #333; padding: 8px 12px; border-radius: 4px; display: flex; align-items: center; gap: 10px;">
+                                    <div style="width: 4px; height: 20px; background: #ff6b6b; border-radius: 2px;"></div>
+                                    <span style="color: white; font-size: 0.8rem; flex: 1;">Sacred Flow - Drums</span>
+                                    <div style="background: #00ff88; color: black; padding: 2px 6px; font-size: 0.7rem; border-radius: 3px;">LOADED</div>
+                                </div>
+                                <div style="background: #333; padding: 8px 12px; border-radius: 4px; display: flex; align-items: center; gap: 10px;">
+                                    <div style="width: 4px; height: 20px; background: #4ecdc4; border-radius: 2px;"></div>
+                                    <span style="color: white; font-size: 0.8rem; flex: 1;">Sacred Flow - Bass</span>
+                                    <div style="background: #00ff88; color: black; padding: 2px 6px; font-size: 0.7rem; border-radius: 3px;">LOADED</div>
+                                </div>
+                                <div style="background: #333; padding: 8px 12px; border-radius: 4px; display: flex; align-items: center; gap: 10px;">
+                                    <div style="width: 4px; height: 20px; background: #45b7d1; border-radius: 2px;"></div>
+                                    <span style="color: white; font-size: 0.8rem; flex: 1;">Sacred Flow - Chords</span>
+                                    <div style="background: #00ff88; color: black; padding: 2px 6px; font-size: 0.7rem; border-radius: 3px;">LOADED</div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div style="position: absolute; top: 50%; right: 20px; transform: translateY(-50%); color: #00ff88; font-size: 0.9rem; text-align: center;">
+                            <div style="margin-bottom: 10px;">🎯</div>
+                            <div style="font-size: 0.8rem;">QuodX stems automatically<br>time-synced to project<br><br>Attribution metadata<br>preserved in files</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let isPlaying = false;
+        let audioContext;
+        let haikuUpdateInterval;
+        
+        // Main navigation function - FIXED
+        function showPage(pageNum) {
+            // Hide all pages
+            document.querySelectorAll('.page').forEach(page => {
+                page.classList.remove('active');
+            });
+            
+            // Show target page
+            const targetPage = document.getElementById('page' + pageNum);
+            if (targetPage) {
+                targetPage.classList.add('active');
+            }
+            
+            // Handle page-specific logic
+            if (pageNum === 2) {
+                updateHaiku();
+                startHaikuUpdates();
+            } else {
+                stopHaikuUpdates();
+            }
+            
+            if (pageNum === 2 || pageNum === 3) {
+                updatePackNames();
+            }
+        }
+        
+        // New landing page navigation functions
+        function goToLanding() {
+            // Hide all pages
+            document.querySelectorAll('.page').forEach(page => {
+                page.classList.remove('active');
+            });
+            
+            // Show landing page
+            const landing = document.getElementById('landing');
+            if (landing) {
+                landing.classList.add('active');
+            }
+            
+            // Stop any updates
+            stopHaikuUpdates();
+            
+            // Stop any audio
+            if (isPlaying) {
+                isPlaying = false;
+                const playBtn = document.getElementById('playBtn');
+                if (playBtn) {
+                    playBtn.textContent = 'PLAY AUDIO';
+                }
+            }
+        }
+        
+        function goToCreatorPath() {
+            // Now go to subscription page first
+            showSubscriptionPage();
+        }
+        
+        function showSubscriptionPage() {
+            // Hide all pages
+            document.querySelectorAll('.page').forEach(page => {
+                page.classList.remove('active');
+            });
+            
+            // Show subscription page
+            const subscription = document.getElementById('subscription');
+            if (subscription) {
+                subscription.classList.add('active');
+            }
+            
+            stopHaikuUpdates();
+        }
+        
+        function selectPlan(plan) {
+            console.log('Selected plan:', plan);
+            // After plan selection, go to human loop (page1)
+            showPage(1);
+        }
+        
+        function goToBrowserPath() {
+            // Show marketplace page
+            showMarketplacePage();
+        }
+        
+        function showMarketplacePage() {
+            // Hide all pages
+            document.querySelectorAll('.page').forEach(page => {
+                page.classList.remove('active');
+            });
+            
+            // Show marketplace page
+            const marketplace = document.getElementById('marketplace');
+            if (marketplace) {
+                marketplace.classList.add('active');
+            }
+            
+            stopHaikuUpdates();
+        }
+        
+        function openPackPreview(artist) {
+            // For now, show preview info
+            alert(`Preview for ${artist} pack coming soon! This would show stems, pricing, and purchase options.`);
+        }
+        
+        function startHaikuUpdates() {
+            haikuUpdateInterval = setInterval(() => {
+                updateHaiku();
+            }, 2000);
+        }
+        
+        function stopHaikuUpdates() {
+            if (haikuUpdateInterval) {
+                clearInterval(haikuUpdateInterval);
+                haikuUpdateInterval = null;
+            }
+        }
+        
+        function updatePackNames() {
+            const styleInput = document.getElementById('style');
+            const style = styleInput ? styleInput.value || 'Sacred' : 'Sacred';
+            const packName = style + ' Flow Pack';
+            const trackPrefix = style + ' Flow';
+            
+            const packTitle = document.querySelector('.pack-title');
+            if (packTitle) {
+                packTitle.textContent = '🎵 ' + packName;
+            }
+            
+            const trackNames = document.querySelectorAll('.daw-track span:first-of-type');
+            const trackTypes = ['Drums', 'Bass', 'Chords'];
+            trackNames.forEach((track, index) => {
+                if (trackTypes[index]) {
+                    track.textContent = trackPrefix + ' - ' + trackTypes[index];
+                }
+            });
+            
+            const modalTitle = document.querySelector('.modal-header div:first-child');
+            if (modalTitle) {
+                modalTitle.textContent = `QuodX Player - ${style.toLowerCase()}-flow.quodx`;
+            }
+        }
+        
+        function toggleAudio() {
+            const btn = document.getElementById('playBtn');
+            if (!btn) return;
+            
+            if (!isPlaying) {
+                try {
+                    audioContext = new (window.AudioContext || window.webkitAudioContext)();
+                    isPlaying = true;
+                    btn.textContent = 'STOP AUDIO';
+                    
+                    let beatCount = 0;
+                    const beatInterval = setInterval(() => {
+                        if (!isPlaying) {
+                            clearInterval(beatInterval);
+                            return;
+                        }
+                        
+                        // Kick drum on 1 and 3
+                        if (beatCount % 4 === 0 || beatCount % 4 === 2) {
+                            const kick = audioContext.createOscillator();
+                            const kickGain = audioContext.createGain();
+                            kick.connect(kickGain);
+                            kickGain.connect(audioContext.destination);
+                            kick.frequency.value = 60;
+                            kick.type = 'sine';
+                            kickGain.gain.setValueAtTime(0.3, audioContext.currentTime);
+                            kickGain.gain.exponentialRampToValueAtTime(0.001, audioContext.currentTime + 0.1);
+                            kick.start();
+                            kick.stop(audioContext.currentTime + 0.1);
+                        }
+                        
+                        // Hi-hat on 2 and 4
+                        if (beatCount % 4 === 1 || beatCount % 4 === 3) {
+                            const hihat = audioContext.createOscillator();
+                            const hihatGain = audioContext.createGain();
+                            hihat.connect(hihatGain);
+                            hihatGain.connect(audioContext.destination);
+                            hihat.frequency.value = 8000;
+                            hihat.type = 'square';
+                            hihatGain.gain.setValueAtTime(0.1, audioContext.currentTime);
+                            hihatGain.gain.exponentialRampToValueAtTime(0.001, audioContext.currentTime + 0.05);
+                            hihat.start();
+                            hihat.stop(audioContext.currentTime + 0.05);
+                        }
+                        
+                        // Ambient chord every 8 beats
+                        if (beatCount % 8 === 0) {
+                            [220, 261.63, 329.63].forEach((freq, i) => {
+                                setTimeout(() => {
+                                    const chord = audioContext.createOscillator();
+                                    const chordGain = audioContext.createGain();
+                                    chord.connect(chordGain);
+                                    chordGain.connect(audioContext.destination);
+                                    chord.frequency.value = freq;
+                                    chord.type = 'sine';
+                                    chordGain.gain.setValueAtTime(0.1, audioContext.currentTime);
+                                    chordGain.gain.exponentialRampToValueAtTime(0.001, audioContext.currentTime + 2);
+                                    chord.start();
+                                    chord.stop(audioContext.currentTime + 2);
+                                }, i * 100);
+                            });
+                        }
+                        
+                        beatCount++;
+                    }, 500);
+                } catch (error) {
+                    btn.textContent = 'Audio not supported';
+                }
+            } else {
+                isPlaying = false;
+                btn.textContent = 'PLAY AUDIO';
+            }
+        }
+        
+        function exportPack() {
+            const btn = event.target;
+            const original = btn.textContent;
+            btn.textContent = 'GENERATING...';
+            setTimeout(() => {
+                btn.textContent = 'READY!';
+                setTimeout(() => {
+                    btn.textContent = original;
+                }, 2000);
+            }, 1500);
+        }
+        
+        function openModal() {
+            const modal = document.getElementById('modal');
+            if (modal) modal.style.display = 'block';
+        }
+        
+        function closeModal() {
+            const modal = document.getElementById('modal');
+            if (modal) modal.style.display = 'none';
+        }
+        
+        function showDAWModal(dawName) {
+            const titleElement = document.getElementById('dawModalTitle');
+            const modalElement = document.getElementById('dawModal');
+            if (titleElement) titleElement.textContent = `Exporting to ${dawName}`;
+            if (modalElement) modalElement.style.display = 'block';
+        }
+        
+        function closeDAWModal() {
+            const modal = document.getElementById('dawModal');
+            if (modal) modal.style.display = 'none';
+        }
+        
+        function updateHaiku() {
+            const sight = document.getElementById('sight')?.value || '';
+            const sound = document.getElementById('sound')?.value || '';
+            const emotion = document.getElementById('emotion')?.value || '';
+            
+            let words = [];
+            [sight, sound, emotion].forEach(input => {
+                if (input.trim()) {
+                    words = words.concat(input.toLowerCase().split(' ').filter(word => 
+                        word.length > 3 && !['the', 'and', 'but', 'for', 'are', 'with', 'this', 'that'].includes(word)
+                    ));
+                }
+            });
+            
+            if (words.length > 0) {
+                const styleWord = (word) => {
+                    const rand = Math.random();
+                    if (rand < 0.2) return `<strong>${word}</strong>`;
+                    if (rand < 0.35) return `<em>${word}</em>`;
+                    return word;
+                };
+                
+                const line1 = styleWord(words[0] || 'Creative') + ' flows softly';
+                const line2 = 'Through ' + styleWord('sacred') + ' creative space';
+                const line3 = styleWord(words[words.length - 1] || 'Music') + ' emerges';
+                
+                const haikuLines = document.querySelectorAll('.haiku-line');
+                if (haikuLines.length >= 3) {
+                    haikuLines[0].innerHTML = line1;
+                    haikuLines[1].innerHTML = line2;
+                    haikuLines[2].innerHTML = line3;
+                }
+            }
+        }
+        
+        // Initialize - make sure only landing page shows on load
+        document.addEventListener('DOMContentLoaded', () => {
+            // Hide all pages first
+            document.querySelectorAll('.page').forEach(page => {
+                page.classList.remove('active');
+            });
+            
+            // Show only landing page
+            const landing = document.getElementById('landing');
+            if (landing) {
+                landing.classList.add('active');
+            }
+            
+            // Initialize instrument buttons
+            document.querySelectorAll('.instrument-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    btn.classList.toggle('active');
+                });
+            });
+        });
+    </script>
+</body>
+</html>
